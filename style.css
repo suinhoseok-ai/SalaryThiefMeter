@@ -1,0 +1,174 @@
+/* ==========================================
+   월급 루팡 미터기 Core Stylesheet
+   ========================================== */
+
+/* 1. Reset and base customizations */
+body {
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar styling - Hide for sleek mobile look */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* Custom 9:16 phone mockup aspect ratio layout */
+.phone-frame {
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.9), 
+              0 0 40px rgba(16, 185, 129, 0.05),
+              inset 0 1px 1px rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+}
+
+/* Glassmorphism utility card */
+.glass-panel {
+  background: rgba(22, 22, 26, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+/* Glow animation for active statuses */
+@keyframes activePulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+.status-active-pulse {
+  animation: activePulse 2s infinite;
+}
+
+/* Smooth slow bounce for active activity icon */
+@keyframes bounceSlow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.animate-bounce-slow {
+  animation: bounceSlow 3s ease-in-out infinite;
+}
+
+/* Floating coin particle animations */
+@keyframes coinFloatUp {
+  0% {
+    transform: translateY(100px) scale(0.3) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-280px) scale(1) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.coin-particle {
+  position: absolute;
+  pointer-events: none;
+  font-size: 1.25rem;
+  z-index: 5;
+  animation: coinFloatUp 4s linear infinite;
+}
+
+/* Dynamic styling for activity carousel buttons */
+.activity-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.activity-card.active {
+  background-color: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.6);
+  color: #ffffff;
+  box-shadow: 0 0 15px rgba(16, 185, 129, 0.15);
+}
+
+/* Custom rounded edges for standard scrollbar in history */
+#report-history-list::-webkit-scrollbar {
+  width: 4px;
+}
+#report-history-list::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 99px;
+}
+#report-history-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 99px;
+}
+#report-history-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* ==========================================
+   Receipt Thermal Paper saw-tooth styling
+   ========================================== */
+.receipt-paper {
+  background-color: #fafaf7;
+  color: #1c1917;
+  font-family: 'Courier New', Courier, 'Dotum', '돋움', monospace;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.receipt-paper::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background-image: linear-gradient(135deg, transparent 50%, #fafaf7 50%),
+                    linear-gradient(225deg, transparent 50%, #fafaf7 50%);
+  background-size: 8px 8px;
+  background-repeat: repeat-x;
+  z-index: 10;
+}
+
+.receipt-paper::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background-image: linear-gradient(45deg, transparent 50%, #fafaf7 50%),
+                    linear-gradient(-45deg, transparent 50%, #fafaf7 50%);
+  background-size: 8px 8px;
+  background-repeat: repeat-x;
+  z-index: 10;
+}
+
+/* Fade in for receipt overlay */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(4px);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+

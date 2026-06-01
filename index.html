@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>월급 루팡 미터기 💸 | 합법적 농땡이의 가치</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="업무 시간 동안 내가 숨 쉬고, 화장실 가고, 커피 마시며 벌어들인 월급을 실시간으로 추적하는 웹 앱입니다.">
+  <!-- Google Fonts: Noto Sans KR (Korean), Montserrat (Fancy Numbers) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Noto Sans KR', 'sans-serif'],
+            mono: ['Montserrat', 'monospace'],
+          },
+          colors: {
+            dark: {
+              DEFAULT: '#0a0a0c',
+              card: '#16161a',
+              border: '#2a2a32',
+              text: '#e4e4e7',
+            },
+            accent: {
+              emerald: '#10b981',
+              neon: '#22c55e',
+              danger: '#ef4444',
+            }
+          },
+          animation: {
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float-slow': 'float 6s ease-in-out infinite',
+            'glow-pulse': 'glow 2s ease-in-out infinite alternate',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+            glow: {
+              '0%': { boxShadow: '0 0 5px rgba(16, 185, 129, 0.2), 0 0 10px rgba(16, 185, 129, 0.1)' },
+              '100%': { boxShadow: '0 0 20px rgba(16, 185, 129, 0.6), 0 0 30px rgba(16, 185, 129, 0.3)' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <!-- html2canvas for receipt image rendering -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <!-- Custom Core Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-[#08080a] text-zinc-100 min-h-screen flex items-center justify-center font-sans overflow-x-hidden relative p-4 md:p-8">
+  <!-- Ambient Gradient Background Lights -->
+  <div class="absolute top-10 left-10 w-72 h-72 bg-emerald-950/20 rounded-full blur-[120px] pointer-events-none"></div>
+  <div class="absolute bottom-10 right-10 w-96 h-96 bg-zinc-800/10 rounded-full blur-[150px] pointer-events-none"></div>
+
+  <!-- Main Desktop Wrapper (Centers and contains the phone mockup) -->
+  <div class="w-full max-w-md flex flex-col items-center">
+    
+    <!-- Title / Branding for Desktop Users -->
+    <div class="text-center mb-4 hidden md:block">
+      <h1 class="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-zinc-100 to-zinc-400">월급 루팡 미터기</h1>
+      <p class="text-xs text-zinc-500 mt-1 font-light">당신의 호흡조차 가치 있는 오피스 라이프 💸</p>
+    </div>
+
+    <!-- Smartphone Mockup Container (9:16 Aspect Ratio) -->
+    <div class="phone-frame w-full aspect-[9/16] bg-dark-card border border-dark-border rounded-[48px] shadow-2xl relative overflow-hidden flex flex-col max-h-[85vh] min-h-[640px]">
+      
+      <!-- Phone Camera Notch -->
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-6 bg-black rounded-b-2xl z-50 flex items-center justify-center">
+        <div class="w-12 h-1 bg-zinc-900 rounded-full mr-2"></div>
+        <div class="w-2 h-2 bg-zinc-900 rounded-full"></div>
+      </div>
+
+      <!-- Phone Status Bar -->
+      <div class="h-10 px-6 pt-3 flex justify-between items-center text-xs text-zinc-400 select-none z-40">
+        <span class="font-mono" id="phone-clock">14:00</span>
+        <div class="flex items-center space-x-1.5 font-mono">
+          <!-- Signal Icon -->
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.9-1.9C9.13 19.58 10.53 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 15c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"/></svg>
+          <!-- Wifi Icon -->
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+          <!-- Battery Icon -->
+          <div class="w-5 h-2.5 border border-zinc-500 rounded-sm p-0.5 flex items-center">
+            <div class="h-full w-4/5 bg-zinc-300 rounded-2xs"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Dynamic App Screen -->
+      <div class="flex-1 overflow-y-auto px-5 pb-6 flex flex-col relative z-30 select-none" id="app-screen">
+
+        <!-- ==================== VIEW 1: SETUP (설정 화면) ==================== -->
+        <div id="view-setup" class="flex-grow flex flex-col justify-between pt-4">
+          <!-- Logo & Welcoming -->
+          <div class="text-center mt-6 flex-grow flex flex-col justify-center">
+            <div class="w-20 h-20 mx-auto mb-6 bg-gradient-to-tr from-emerald-500 to-teal-400 rounded-3xl flex items-center justify-center shadow-lg shadow-emerald-500/10 animate-float-slow">
+              <span class="text-4xl text-black">💸</span>
+            </div>
+            <h2 class="text-2xl font-black tracking-tight text-white mb-2">월급 루팡 미터기</h2>
+            <p class="text-sm text-zinc-400 px-6 font-light leading-relaxed">
+              업무 시간에 농땡이를 피우는 것은 소극적 저항이자 소중한 노동의 대가입니다. 지금 내가 숨만 쉬어도 벌리는 금액을 측정해보세요!
+            </p>
+          </div>
+
+          <!-- Inputs and Action Form -->
+          <div class="my-8 bg-zinc-900/60 border border-zinc-800/80 rounded-3xl p-6 backdrop-blur-md">
+            <div class="mb-5">
+              <label for="annual-salary" class="block text-xs font-bold text-zinc-400 tracking-wider uppercase mb-2">내 연봉 입력 (만원 단위)</label>
+              <div class="relative">
+                <input 
+                  type="number" 
+                  id="annual-salary" 
+                  value="4000" 
+                  min="1" 
+                  max="100000"
+                  class="w-full bg-black/50 border border-zinc-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 rounded-2xl py-3.5 pl-5 pr-14 text-white text-lg font-bold font-mono outline-none transition-all duration-300"
+                  placeholder="예: 4000"
+                >
+                <span class="absolute right-5 top-1/2 -translate-y-1/2 text-sm font-bold text-zinc-400">만원</span>
+              </div>
+            </div>
+
+            <!-- Context Info -->
+            <div class="text-2xs text-zinc-500 leading-relaxed mb-6 space-y-1 bg-black/20 p-3.5 rounded-xl border border-zinc-800/40">
+              <div class="flex items-start">
+                <span class="text-emerald-500 mr-1.5">•</span>
+                <span>대한민국 법정 근로시간 주 40시간 기준 (연 2,508시간)</span>
+              </div>
+              <div class="flex items-start">
+                <span class="text-emerald-500 mr-1.5">•</span>
+                <span>연간 총 9,028,800초를 환산 기준으로 삼습니다.</span>
+              </div>
+            </div>
+
+            <!-- Start Button -->
+            <button 
+              id="btn-start" 
+              class="w-full bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-black text-base font-extrabold py-4 rounded-2xl shadow-xl shadow-emerald-500/10 active:scale-[0.98] transition-all duration-300 flex items-center justify-center space-x-2"
+            >
+              <span>루팡 근무 교대 (시작)</span>
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+            </button>
+          </div>
+
+          <!-- Footer/Note -->
+          <p class="text-center text-3xs text-zinc-600 font-mono tracking-widest uppercase pb-2">
+            PRODUCED BY ANTIGRAVITY v1.0
+          </p>
+        </div>
+
+        <!-- ==================== VIEW 2: METER (루팡 진행 화면) ==================== -->
+        <div id="view-meter" class="hidden flex-grow flex flex-col justify-between pt-2">
+          
+          <!-- Running Particle & Status Container -->
+          <div class="relative flex-1 flex flex-col justify-center py-4" id="particle-container">
+            <!-- Central Icon Animation -->
+            <div class="w-24 h-24 mx-auto mb-4 bg-zinc-900/80 border border-zinc-800 rounded-full flex items-center justify-center relative shadow-inner select-none z-10">
+              <span id="active-activity-icon" class="text-5xl animate-bounce-slow">🚽</span>
+              <!-- Ring glow -->
+              <div class="absolute inset-0 rounded-full border border-emerald-500/30 animate-ping opacity-75"></div>
+            </div>
+
+            <!-- Timer Dashboard -->
+            <div class="text-center mb-2 z-10">
+              <div class="text-zinc-500 text-3xs font-extrabold uppercase tracking-widest mb-1 select-none">
+                현재 루팡 교대 시간
+              </div>
+              <div class="text-3xl font-black font-mono text-white tracking-widest drop-shadow-md select-none" id="lupang-timer">
+                00:00:00
+              </div>
+            </div>
+
+            <!-- Slacking speed status -->
+            <div class="text-center mb-6 z-10">
+              <span class="inline-flex items-center px-3 py-1 rounded-full bg-emerald-950/40 border border-emerald-500/20 text-3xs font-bold text-emerald-400 font-mono select-none">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mr-1.5 animate-pulse"></span>
+                초당 <span id="salary-per-second-display" class="mx-0.5">4.43</span>원 적립 중...
+              </span>
+            </div>
+
+            <!-- Accumulated Earnings Counter Card -->
+            <div class="bg-gradient-to-b from-zinc-900/80 to-zinc-950/80 border border-zinc-800 rounded-3xl p-6 text-center shadow-lg relative overflow-hidden backdrop-blur-md z-10 min-h-[140px] flex flex-col justify-center">
+              <div class="text-zinc-400 text-2xs font-bold tracking-wider mb-2">현재까지 획득한 불로소득</div>
+              <div class="text-4xl font-black font-mono text-white tracking-tight flex items-baseline justify-center select-all">
+                <span id="lupang-accumulated-int" class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-emerald-200">0</span>
+                <span class="text-emerald-300 text-lg font-sans font-bold ml-1">원</span>
+              </div>
+              <div class="text-3xs text-zinc-500 mt-2 font-mono" id="lupang-accumulated-float">.00</div>
+            </div>
+          </div>
+
+          <!-- Activity Selection Panel -->
+          <div class="bg-zinc-900/60 border border-zinc-800/80 rounded-3xl p-4 mb-4 backdrop-blur-md">
+            <h3 class="text-4xs font-black tracking-widest text-zinc-400 uppercase mb-3 text-center">루팡 행동 상태 설정</h3>
+            <!-- Carousel of actions -->
+            <div class="flex space-x-2.5 overflow-x-auto pb-1 scrollbar-hide select-none" id="activity-carousel">
+              <!-- JS will inject activity buttons here -->
+            </div>
+            <!-- Dynamic Flavor text -->
+            <div class="text-3xs text-center text-zinc-400 mt-3 font-light italic" id="activity-flavor-text">
+              "생리 현상 해결을 통한 극강의 쾌감 및 가치 획득 중"
+            </div>
+          </div>
+
+          <!-- conversion dashboard (이 돈이면...) -->
+          <div class="bg-zinc-950/50 border border-zinc-900/80 rounded-2xl p-4 mb-4 select-none">
+            <h4 class="text-4xs font-black text-zinc-500 uppercase tracking-widest mb-3">루팡 전리품 환산기</h4>
+            <div class="space-y-2.5" id="conversion-list">
+              <!-- Item 1: Americano -->
+              <div class="flex justify-between items-center text-2xs">
+                <div class="flex items-center space-x-2">
+                  <span class="text-sm">☕</span>
+                  <span class="text-zinc-300 font-medium">아메리카노 (4,500원)</span>
+                </div>
+                <div class="font-mono font-bold text-zinc-300">
+                  <span id="item-coffee-count" class="text-emerald-400">0.0</span> 잔
+                </div>
+              </div>
+              <!-- Item 2: Chicken -->
+              <div class="flex justify-between items-center text-2xs">
+                <div class="flex items-center space-x-2">
+                  <span class="text-sm">🍗</span>
+                  <span class="text-zinc-300 font-medium">반반 치킨 (20,000원)</span>
+                </div>
+                <div class="font-mono font-bold text-zinc-300">
+                  <span id="item-chicken-count" class="text-emerald-400">0.0</span> 마리
+                </div>
+              </div>
+              <!-- Item 3: Switch -->
+              <div class="flex justify-between items-center text-2xs">
+                <div class="flex items-center space-x-2">
+                  <span class="text-sm">🎮</span>
+                  <span class="text-zinc-300 font-medium">닌텐도 스위치 (360,000원)</span>
+                </div>
+                <div class="font-mono font-bold text-zinc-300">
+                  <span id="item-switch-count" class="text-emerald-400">0.0</span> 개
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Control Buttons -->
+          <div class="flex space-x-3 mb-2">
+            <!-- Pause/Resume Button -->
+            <button 
+              id="btn-pause-resume" 
+              class="flex-1 bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-bold py-3.5 rounded-2xl active:scale-[0.98] transition-all text-xs"
+            >
+              일시 정지
+            </button>
+            <!-- Stop Button -->
+            <button 
+              id="btn-stop" 
+              class="flex-1 bg-zinc-200 hover:bg-white text-black font-extrabold py-3.5 rounded-2xl active:scale-[0.98] transition-all text-xs shadow-md"
+            >
+              근무 종료 (정산)
+            </button>
+          </div>
+
+          <!-- Boss Panic Floating Button -->
+          <div class="absolute bottom-20 right-6 z-50">
+            <button 
+              id="btn-panic" 
+              class="w-12 h-12 bg-red-600 hover:bg-red-500 text-white rounded-full flex items-center justify-center shadow-lg hover:shadow-red-600/30 active:scale-95 transition-all animate-bounce"
+              title="보스 감지 긴급 회피!"
+            >
+              <span class="text-xl">🚨</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ==================== VIEW 3: DEFENSE (가짜 긴급 화면) ==================== -->
+        <div id="view-defense" class="hidden absolute inset-0 bg-black z-[100] flex flex-col font-mono text-zinc-300 select-text overflow-hidden">
+          <!-- Excel Sheet Mode / Code Editor Mode (Toggleable via click in hidden area) -->
+          
+          <!-- VS Code Layout (Simulated) -->
+          <div class="flex flex-col h-full bg-[#1e1e1e]" id="fake-vscode">
+            <div class="h-8 bg-[#252526] border-b border-[#3c3c3c] flex items-center justify-between px-3 text-3xs text-zinc-400 select-none">
+              <div class="flex items-center space-x-2">
+                <span class="text-xs text-blue-400">⚡</span>
+                <span class="font-bold">Visual Studio Code</span>
+                <span class="text-zinc-500">· app.ts</span>
+              </div>
+              <div class="flex space-x-1.5">
+                <div class="w-2.5 h-2.5 rounded-full bg-yellow-500/80"></div>
+                <div class="w-2.5 h-2.5 rounded-full bg-green-500/80"></div>
+                <div class="w-2.5 h-2.5 rounded-full bg-red-500/80"></div>
+              </div>
+            </div>
+            <!-- File tab bar -->
+            <div class="h-6 bg-[#2d2d2d] flex items-center text-3xs border-b border-[#1e1e1e] select-none">
+              <div class="bg-[#1e1e1e] border-t-2 border-emerald-500 px-4 h-full flex items-center space-x-2 text-zinc-100">
+                <span class="text-blue-400">TS</span>
+                <span>app.ts</span>
+              </div>
+              <div class="px-4 h-full flex items-center space-x-2 text-zinc-500">
+                <span>INDEX.html</span>
+              </div>
+            </div>
+            <!-- Editor Content -->
+            <div class="flex-grow p-4 overflow-y-auto text-3xs font-mono leading-relaxed text-[#d4d4d4] selection:bg-blue-600/30">
+              <span class="text-[#569cd6]">import</span> { <span class="text-[#9cdcfe]">createDataMatrix</span>, <span class="text-[#9cdcfe]">optimizeModel</span> } <span class="text-[#569cd6]">from</span> <span class="text-[#ce9178]">"./core/engine"</span>;<br>
+              <br>
+              <span class="text-[#6a9955]">// TODO: Perform data migration asynchronously and load initial parameters</span><br>
+              <span class="text-[#569cd6]">const</span> <span class="text-[#9cdcfe]">systemPayload</span> = {<br>
+              &nbsp;&nbsp;<span class="text-[#9cdcfe]">id</span>: <span class="text-[#ce9178]">"sys-uuid-0039x-2"</span>,<br>
+              &nbsp;&nbsp;<span class="text-[#9cdcfe]">activeNodeCount</span>: <span class="text-[#b5cea8]">128</span>,<br>
+              &nbsp;&nbsp;<span class="text-[#9cdcfe]">optimizeTarget</span>: <span class="text-[#ce9178]">"accuracy_level_high"</span>,<br>
+              &nbsp;&nbsp;<span class="text-[#9cdcfe]">status</span>: <span class="text-[#ce9178]">"initializing"</span><br>
+              };<br>
+              <br>
+              <span class="text-[#569cd6]">async</span> <span class="text-[#569cd6]">function</span> <span class="text-[#dcdcaa]">bootstrappingSystem</span>(<span class="text-[#9cdcfe]">config</span>: <span class="text-[#4ec9b0]">SystemConfig</span>) {<br>
+              &nbsp;&nbsp;<span class="text-[#569cd6]">try</span> {<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-[#c586c0]">await</span> <span class="text-[#dcdcaa]">initializeServices</span>(<span class="text-[#9cdcfe]">config</span>);<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-[#569cd6]">const</span> <span class="text-[#9cdcfe]">dataMatrix</span> = <span class="text-[#c586c0]">await</span> <span class="text-[#dcdcaa]">createDataMatrix</span>();<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-[#9cdcfe]">console</span>.<span class="text-[#dcdcaa]">log</span>(<span class="text-[#ce9178]">"[INFO] Optimization initialized successfully."</span>);<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-[#c586c0]">return</span> <span class="text-[#dcdcaa]">optimizeModel</span>(<span class="text-[#9cdcfe]">dataMatrix</span>);<br>
+              &nbsp;&nbsp;} <span class="text-[#569cd6]">catch</span> (<span class="text-[#9cdcfe]">error</span>) {<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-[#9cdcfe]">console</span>.<span class="text-[#dcdcaa]">error</span>(<span class="text-[#ce9178]">"[FATAL] Failed to configure pipeline:"</span>, <span class="text-[#9cdcfe]">error</span>);<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-[#c586c0]">throw</span> <span class="text-[#569cd6]">new</span> <span class="text-[#4ec9b0]">SystemFailureError</span>(<span class="text-[#9cdcfe]">error</span>);<br>
+              &nbsp;&nbsp;}<br>
+              }<br>
+              <br>
+              <span class="text-[#dcdcaa]">bootstrappingSystem</span>(<span class="text-[#9cdcfe]">systemPayload</span>);
+            </div>
+            <!-- Bottom Status Bar -->
+            <div class="h-5 bg-[#007acc] text-white flex items-center justify-between px-3 text-4xs select-none">
+              <div class="flex items-center space-x-2">
+                <span>✓ Main</span>
+                <span>Ln 18, Col 23</span>
+              </div>
+              <div class="flex items-center space-x-2">
+                <span>TypeScript</span>
+                <span>UTF-8</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Instruction Toast Overlay (Will fade out) -->
+          <div class="absolute bottom-10 left-1/2 -translate-x-1/2 bg-black/80 border border-zinc-800 rounded-full px-5 py-2 text-3xs text-zinc-400 select-none animate-pulse-slow text-center whitespace-nowrap pointer-events-none">
+            💡 화면을 <strong class="text-white">더블 클릭</strong>하면 루팡 화면으로 복귀합니다!
+          </div>
+        </div>
+
+        <!-- ==================== VIEW 4: REPORT (정산 결과 화면) ==================== -->
+        <div id="view-report" class="hidden flex-grow flex flex-col justify-between pt-2">
+          
+          <div class="text-center mt-6">
+            <span class="text-5xl">🏆</span>
+            <h2 class="text-xl font-black mt-4 text-white">업무 루팡 결과 보고서</h2>
+            <p class="text-2xs text-zinc-400 font-light mt-1" id="report-date-display">2026.06.01 월요일</p>
+          </div>
+
+          <!-- Report summary cards -->
+          <div class="my-6 space-y-4">
+            
+            <!-- Core Numbers -->
+            <div class="bg-zinc-900/80 border border-zinc-800 rounded-3xl p-5 backdrop-blur-md">
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <div class="text-4xs font-bold text-zinc-500 uppercase tracking-widest mb-1">총 농땡이 시간</div>
+                  <div class="text-xl font-bold font-mono text-zinc-100" id="report-total-time">00:00:00</div>
+                </div>
+                <div>
+                  <div class="text-4xs font-bold text-zinc-500 uppercase tracking-widest mb-1">오늘 훔친 월급</div>
+                  <div class="text-xl font-bold font-mono text-emerald-400" id="report-total-earnings">0원</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slacker Level Card -->
+            <div class="bg-gradient-to-r from-zinc-900 to-zinc-950 border border-zinc-800 rounded-3xl p-5 relative overflow-hidden flex items-center justify-between">
+              <div>
+                <div class="text-4xs font-bold text-zinc-500 uppercase tracking-widest mb-1">루팡 직급 등급</div>
+                <div class="text-lg font-black text-white" id="report-rank-title">초보 루팡러</div>
+                <p class="text-3xs text-zinc-400 font-light mt-1 pr-4" id="report-rank-desc">루팡으로 가는 조용한 한 걸음을 딛었습니다.</p>
+              </div>
+              <div class="text-4xl pr-2" id="report-rank-badge">🌱</div>
+            </div>
+
+            <!-- LocalStorage History Panel -->
+            <div class="bg-zinc-950/40 border border-zinc-900 rounded-2xl p-4">
+              <div class="flex justify-between items-center mb-3">
+                <span class="text-3xs font-black text-zinc-500 uppercase tracking-widest">이전 루팡 기록 (최근 3회)</span>
+                <button id="btn-clear-history" class="text-4xs text-zinc-500 hover:text-zinc-300 font-mono">기록 지우기</button>
+              </div>
+              <div class="space-y-2 max-h-[120px] overflow-y-auto" id="report-history-list">
+                <!-- Injection via JS -->
+                <div class="text-3xs text-zinc-600 text-center py-2 font-light">기록된 루팡 이력이 없습니다.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Call to actions -->
+          <div class="space-y-2">
+            <button 
+              id="btn-return" 
+              class="w-full bg-zinc-200 hover:bg-white text-black text-xs font-black py-4 rounded-2xl shadow-md transition-all active:scale-[0.98]"
+            >
+              새로운 근무 시작
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Phone Navigation Bar -->
+      <div class="h-12 border-t border-zinc-900 flex justify-center items-center select-none z-40 bg-black/40">
+        <div class="w-36 h-1 bg-zinc-800 rounded-full cursor-pointer hover:bg-zinc-700 transition-colors" id="btn-home-indicator"></div>
+      </div>
+
+      <!-- ==================== VIEW 5: RECEIPT MODAL (월급 루팡 영수증) ==================== -->
+      <div id="view-receipt-modal" class="hidden absolute inset-0 bg-black/85 z-[120] flex flex-col items-center justify-center p-5 select-none backdrop-blur-sm animate-fade-in">
+        <!-- Receipt Scrollable container -->
+        <div class="w-full max-h-[80%] overflow-y-auto scrollbar-hide flex flex-col items-center py-4">
+          
+          <!-- Actual Capture Area -->
+          <div id="receipt-capture-area" class="w-11/12 bg-[#fafaf7] text-[#1c1917] px-5 py-7 flex flex-col font-mono text-xs shadow-2xl relative receipt-paper select-text">
+            
+            <!-- Header -->
+            <div class="text-center border-b border-dashed border-zinc-400 pb-3 mb-3">
+              <h3 class="text-sm font-black tracking-tight text-zinc-900 leading-none">월급루팡 주식회사</h3>
+              <p class="text-4xs text-zinc-500 font-sans mt-1">Lupang Corp. | www.lupang.com</p>
+            </div>
+
+            <!-- Metadata -->
+            <div class="space-y-1 mb-3 border-b border-dashed border-zinc-400 pb-3 text-4xs">
+              <div class="flex justify-between">
+                <span class="text-zinc-500">일자:</span>
+                <span class="text-zinc-900 font-bold" id="receipt-date">2026-06-01 14:02:30</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-zinc-500">결제 구분:</span>
+                <span class="text-zinc-900 font-bold">시간 외 불로소득</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-zinc-500">승인 번호:</span>
+                <span class="text-zinc-900 font-mono font-bold" id="receipt-auth-no">LUP-9028800</span>
+              </div>
+            </div>
+
+            <!-- Items Table -->
+            <div class="mb-4 border-b border-dashed border-zinc-400 pb-3 flex-grow">
+              <div class="flex justify-between text-zinc-500 font-bold mb-1.5 text-4xs">
+                <span class="w-1/2">품명</span>
+                <span class="w-1/4 text-center">수량(시간)</span>
+                <span class="w-1/4 text-right">금액</span>
+              </div>
+              
+              <!-- Item rows injected via JS -->
+              <div class="space-y-1 text-4xs" id="receipt-items-list">
+                <!-- Javascript will inject list of activities -->
+              </div>
+            </div>
+
+            <!-- Total -->
+            <div class="flex justify-between items-baseline mb-4">
+              <span class="text-xs font-black text-zinc-900">합계 금액</span>
+              <span class="text-sm font-black text-zinc-900 border-b-2 border-double border-zinc-900 font-mono leading-none">
+                <span id="receipt-total-amount">0</span>원
+              </span>
+            </div>
+
+            <!-- Footer Message -->
+            <div class="text-center pt-2 border-t border-dashed border-zinc-400 mt-1">
+              <div class="w-24 h-8 mx-auto mb-2 opacity-80 flex items-center justify-center" id="receipt-barcode">
+                <svg viewBox="0 0 100 30" class="w-full h-full"><rect width="100" height="30" fill="transparent"/><path d="M5 5h2v20H5zm5 0h4v20h-4zm6 0h1v20h-1zm3 0h3v20h-3zm5 0h1v20h-1zm4 0h2v20h-2zm3 0h4v20h-4zm6 0h1v20h-1zm3 0h3v20h-3zm5 0h1v20h-1zm4 0h2v20h-2zm4 0h1v20h-1zm3 0h3v20h-3zm4 0h2v20h-2zm3 0h4v20h-4z" fill="currentColor"/></svg>
+              </div>
+              <p class="text-5xs text-zinc-700 leading-relaxed font-sans mt-1.5 whitespace-pre-line font-medium text-center" id="receipt-footer-text">
+                귀하의 노고(땡땡이)에 감사드립니다.
+                상사에게 들키지 마십시오.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="w-11/12 mt-2 flex space-x-3 select-none">
+          <button 
+            id="btn-save-image" 
+            class="flex-1 bg-gradient-to-r from-emerald-500 to-teal-400 text-black font-extrabold py-3.5 rounded-2xl active:scale-[0.98] transition-all text-xs flex items-center justify-center space-x-1.5 shadow-lg shadow-emerald-500/10"
+          >
+            <span>이미지로 저장</span>
+            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/></svg>
+          </button>
+          <button 
+            id="btn-close-receipt" 
+            class="flex-1 bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-bold py-3.5 rounded-2xl active:scale-[0.98] transition-all text-xs"
+          >
+            닫기
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
